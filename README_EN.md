@@ -34,7 +34,7 @@ Commands & Permissions
 
 Configuration File (`config.yml`)
 - `enabled`: Enables or disables the plugin
-- `language`: Language setting (`ja` / `en` / `de` / `ko`, default: `ja`)
+- `language`: Language setting (`ja` / `en` / `de` / `ko`). Fresh installs use `en`. Existing configs are not rewritten, and older configs without `language` still use `ja`.
 - `checkOnStartup`: Enables or disables the update check on startup
 - `periodic.enabled`: Enables or disables the periodic update check
 - `periodic.intervalHours`: The interval for periodic checks (in hours)
