@@ -36,7 +36,7 @@ GeyserMC / Floodgate / ViaVersion / ViaBackwards / ViaRewind の自動更新プ�
 
 設定ファイル（config.yml）
 - enabled: プラグイン有効/無効
-- language: 言語設定（ja / en / de / ko、デフォルト: ja）
+- language: 言語設定（ja / en / de / ko）。新規インストールは en。既存設定は書き換えず、language がない既存ファイルは従来どおり ja。
 - checkOnStartup: 起動時チェックの有効/無効
 - periodic.enabled: 定期チェックの有効/無効
 - periodic.intervalHours: チェック間隔（時間）
