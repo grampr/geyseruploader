@@ -34,7 +34,7 @@ public class ConfigManager {
                     if (in != null) {
                         Files.copy(in, configPath);
                     } else {
-                        Files.writeString(configPath, "enabled: true\n", StandardCharsets.UTF_8);
+                        Files.writeString(configPath, "enabled: true\nlanguage: en\n", StandardCharsets.UTF_8);
                     }
                 }
             }
@@ -61,6 +61,9 @@ public class ConfigManager {
             cfg.checkOnStartup = asBool(map, "checkOnStartup", cfg.checkOnStartup);
             cfg.language = Config.normalizeLanguage(asStr(map, "language", cfg.language));
             cfg.messages = Config.defaultMessagesFor(cfg.language);
+            if ("en".equals(cfg.language)) {
+                cfg.restart.notifications.message = "&e[GeyserUpdater] Restarting in {seconds} seconds.";
+            }
 
             // periodic
             Map<String, Object> periodic = asMap(map, "periodic");

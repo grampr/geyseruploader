@@ -1,6 +1,6 @@
 # coreのデフォルトと同一の初期値です
 # language: ja / en / de / ko
-language: ja
+language: en
 enabled: true
 checkOnStartup: true
 periodic:
@@ -32,7 +32,8 @@ restart:
   notifications:
     enabled: true
     times: [120, 60, 30, 10, 5, 4, 3, 2, 1]
-    message: "&e[GeyserUpdater] サーバーはあと {seconds} 秒で再起動します。"
+    # Optional override. If omitted, the countdown follows language.
+    # message: "&e[GeyserUpdater] Restarting in {seconds} seconds."
 messages:
   ja:
     prefix: "[GeyserUpdater] "

@@ -17,6 +17,26 @@ public class ConfigManagerTest {
     public TemporaryFolder temporaryFolder = new TemporaryFolder();
 
     @Test
+    public void freshConfigDefaultsToEnglish() throws Exception {
+        Path folder = temporaryFolder.newFolder("fresh").toPath();
+        Config cfg = new ConfigManager(folder).loadOrCreateDefault();
+
+        assertEquals("en", cfg.language);
+        assertEquals("Checking for updates...", cfg.messages.checking);
+        assertEquals("&e[GeyserUpdater] Restarting in {seconds} seconds.", cfg.restart.notifications.message);
+        assertTrue(Files.readString(folder.resolve("config.yml")).contains("language: en"));
+    }
+
+    @Test
+    public void retainsExplicitAndImplicitJapaneseAndCustomCountdown() throws Exception {
+        assertEquals("ja", loadRestartConfig("enabled: true\n").language);
+        assertEquals("ja", loadRestartConfig("language: ja\n").language);
+        Config cfg = loadRestartConfig("language: en\nrestart:\n  notifications:\n"
+                + "    message: '再起動まで {seconds} 秒'\n");
+        assertEquals("再起動まで {seconds} 秒", cfg.restart.notifications.message);
+    }
+
+    @Test
     public void loadsViaTargetsIndependentlyWithoutChangingExistingConfig() throws Exception {
         Path dataFolder = temporaryFolder.newFolder("via-config").toPath();
         String content = "targets:\n  geyser: false\n  floodgate: false\n"
