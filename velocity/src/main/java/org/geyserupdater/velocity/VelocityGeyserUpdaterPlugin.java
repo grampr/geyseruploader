@@ -28,7 +28,7 @@ import java.util.logging.Logger;
 @Plugin(
         id = "geyserupdater",
         name = "GeyserUpdater",
-        version = "1.3.0",
+        version = BuildConstants.VERSION,
         description = "Auto-updater for GeyserMC, Floodgate and Via plugins",
         authors = {"grampr"}
 )

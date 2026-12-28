@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.geyserupdater</groupId>
     <artifactId>geyserupdater-parent</artifactId>
-    <version>1.3.0</version>
+    <version>${revision}</version>
   </parent>
   <modelVersion>4.0.0</modelVersion>
   <artifactId>velocity</artifactId>
@@ -40,10 +40,32 @@
     <resources>
       <resource>
         <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>velocity-plugin.json</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
         <filtering>false</filtering>
+        <excludes>
+          <exclude>velocity-plugin.json</exclude>
+        </excludes>
       </resource>
     </resources>
     <plugins>
+      <plugin>
+        <!-- Generates BuildConstants.VERSION for the @Plugin annotation, which needs a compile-time constant. -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>templating-maven-plugin</artifactId>
+        <version>3.0.0</version>
+        <executions>
+          <execution>
+            <id>filter-src</id>
+            <goals><goal>filter-sources</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
