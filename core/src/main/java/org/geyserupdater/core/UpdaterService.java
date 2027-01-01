@@ -221,7 +221,11 @@ public class UpdaterService {
             return new UpdateOutcome(project, false, false, Optional.of(message));
         } catch (Exception ex) {
             log.error("Unexpected update failure for " + project.apiName(), ex);
-            return new UpdateOutcome(project, false, false, Optional.of(ex.getMessage()));
+            String message = ex.getMessage();
+            if (message == null || message.isBlank()) {
+                message = ex.getClass().getName();
+            }
+            return new UpdateOutcome(project, false, false, Optional.of(message));
         } finally {
             if (tmp != null) {
                 try {
